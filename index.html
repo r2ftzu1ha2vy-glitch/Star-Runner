@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Star Runner - Nodex Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="ui">
+    <div class="hud-top" id="hud">
+        <div><span class="label">Score</span><span id="scoreText">0</span></div>
+        <div><span class="label">Best</span><span id="bestText">0</span></div>
+        <div><span class="label">Speed</span><span id="speedText">1.0x</span></div>
+        <div style="display:flex;align-items:center;gap:6px;">
+            <span class="label">Hull</span>
+            <div class="health-bar"><div id="healthInner" class="health-inner"></div></div>
+        </div>
+    </div>
+
+    <div id="titleScreen" class="title-screen">
+        <div class="badge">A Nodex Mini‑Game</div>
+        <h1>STAR RUNNER</h1>
+        <div class="subtitle">Dodge the debris • Collect the starlight</div>
+        <button class="btn" id="startBtn">Start Run</button>
+        <div class="hint">
+            Controls:
+            <div style="margin-top:6px;">
+                <span class="keycap">W</span> / <span class="keycap">↑</span> – Thrust up<br>
+                <span class="keycap">S</span> / <span class="keycap">↓</span> – Thrust down<br>
+                <span class="keycap">Space</span> – Quick boost<br>
+                <span class="keycap">P</span> – Pause / Resume
+            </div>
+            <div style="margin-top:8px;">
+                Avoid red asteroids, collect golden orbs, and survive as the speed ramps up.
+            </div>
+        </div>
+        <div class="stats" id="titleStats"></div>
+    </div>
+
+    <div id="pauseScreen" class="pause-screen hidden">
+        <div>Paused</div>
+        <p>Press <span class="keycap">P</span> or <span class="keycap">Esc</span> to resume.</p>
+    </div>
+
+    <div id="gameOverScreen" class="game-over-screen hidden">
+        <div class="badge">Run Complete</div>
+        <h1>Mission Failed</h1>
+        <div class="subtitle" id="finalScoreText"></div>
+        <button class="btn" id="restartBtn">Run Again</button>
+        <div class="hint">
+            Tip: Hug the center, tap thrust to weave through tight asteroid patterns.<br>
+            Maintaining a smooth vertical rhythm helps at high speeds.
+        </div>
+        <div class="stats" id="gameOverStats"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
